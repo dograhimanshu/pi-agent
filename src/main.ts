@@ -22,7 +22,7 @@ if(!values.prompt) {
 const client = new Anthropic();
 
 const stream= await client.messsage.stream({
-    max_token:1024,
+    max_token:1024, 
     message:[{content:values.prompt,role:"user"}],
     model:values.model
 });
