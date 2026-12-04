@@ -55,8 +55,6 @@ export function createOpenAiCompact(
 
                 if (choice?.finish_reason === "length") {
                     stopReason = "length";
-                } else if (choice?.finish_reason === "tool_calls") {
-                    stopReason = "toolUse";
                 }
 
                 if (event.usage) {
