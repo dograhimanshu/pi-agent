@@ -12,7 +12,7 @@ export type ContentBlock=TextBlock|ToolCallBlock;
 export type UserMessage = { role: "user"; content: string };
 export type AssistantMessage = {
   role: "assistant";
-  content: string;
+  content: ContentBlock[]  ;
   usage: Usage;
   stopReason: StopReason;
 };
