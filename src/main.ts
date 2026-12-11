@@ -3,7 +3,6 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { getProvider } from "./Providers/index.ts";
 import type { Message, AssistantMessage } from "./types.ts";
-import { readTool } from "./Tools/read.ts";
 import {runAgent} from "./agent/loop.ts";
 import {tools} from "./Tools/index.ts";
 
