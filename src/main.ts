@@ -10,22 +10,25 @@ config({ path: fileURLToPath(new URL("../.env", import.meta.url)), quiet: true }
 
 const tools = [readTool];
 
-const { values } = parseArgs({
+const { values, positionals } = parseArgs({
   options: {
     prompt: { type: "string", short: "p", default: "" },
     provider: { type: "string", default: "openrouter" },
     model: { type: "string" },
   },
+  allowPositionals: true,
 });
 
-if (!values.prompt) {
-  console.error("Please provide a prompt using -p or --prompt");
+const prompt = values.prompt || positionals.join(" ").trim();
+
+if (!prompt) {
+  console.error('Please provide a prompt: npm run dev -- "your prompt"');
   process.exit(1);
 }
 
 const provider = getProvider(values.provider);
 const model = values.model || provider.defaultModel;
-const messages: Message[] = [{ role: "user", content: values.prompt }];
+const messages: Message[] = [{ role: "user", content: prompt }];
 
 async function callModel(): Promise<AssistantMessage> {
   for await (const event of provider.stream({ messages, model, tools })) {
