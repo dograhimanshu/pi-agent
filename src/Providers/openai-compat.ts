@@ -22,7 +22,7 @@ function toOpenAI(messages: Message[], system?: string): OAIMessage[] {
         .join("");
 
       const toolCalls = m.content
-        .filter((b) => b.type === "toolCall")
+        .filter((b) => b.type === "tool_call")
         .map((b) => ({
           id: b.id,
           type: "function" as const,
@@ -131,7 +131,7 @@ export function createOpenAiCompact(
         } catch {
           args = {}; // malformed JSON from the model
         }
-        content.push({ type: "toolCall", id: c.id, name: c.name, arguments: args });
+        content.push({ type: "tool_call", id: c.id, name: c.name, arguments: args });
       }
 
       const stopReason: StopReason =

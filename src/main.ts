@@ -52,7 +52,7 @@ while (true) {
   if (reply.stopReason !== "toolUse") break;
 
   for (const block of reply.content) {
-    if (block.type !== "toolCall") continue;
+    if (block.type !== "tool_call") continue;
 
     console.log("-> Calling tool:", { name: block.name });
 

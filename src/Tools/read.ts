@@ -1,4 +1,4 @@
-import { resolve } from "path/win32";
+import { resolve } from "node:path";
 import { Tool } from "../types.ts";
 import { readFile } from "fs/promises";
 
