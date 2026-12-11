@@ -491,7 +491,3 @@ This is an early, learning-oriented project. Be aware of:
  
 ---
  
-## License
- 
-ISC (as declared in `package.json`). Add a `LICENSE` file if you plan to distribute it.
- 
