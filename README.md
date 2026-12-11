@@ -2,8 +2,6 @@
  
 A small, readable **AI coding-agent harness** written in TypeScript. It sits between you and an LLM, lets the model call local tools (read files, run shell commands), feeds the results back, and loops until the task is done.
  
-> Think of it as a minimal, hackable version of tools like Claude Code or Pi: ~500 lines, no framework, easy to learn from and extend.
- 
 ---
  
 ## Table of contents
